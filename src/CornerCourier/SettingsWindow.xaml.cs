@@ -4,7 +4,7 @@ using Microsoft.Win32;
 
 namespace CornerCourier;
 
-public partial class SettingsWindow : Window
+public partial class SettingsWindow : ChromeWindow
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private readonly Settings _settings;

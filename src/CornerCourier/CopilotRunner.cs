@@ -14,7 +14,7 @@ public class CopilotRunner(Settings settings)
     private static readonly TimeSpan PageWait = TimeSpan.FromSeconds(45), SignInWait = TimeSpan.FromMinutes(10),
         AnswerWait = TimeSpan.FromMinutes(6);
     private const int SettledPolls = 5, MinLength = 200;
-    private Window? _window;
+    private ChromeWindow? _window;
     private WebView2? _web;
     private bool _offline;
 
@@ -55,8 +55,8 @@ public class CopilotRunner(Settings settings)
 
     private async Task OpenAsync()
     {
-        _web = new WebView2();
-        _window = new Window
+        _web = new WebView2 { Margin = new Thickness(6, 0, 6, 6) };
+        _window = new ChromeWindow
         {
             Title = "Copilot", Width = 1100, Height = 800, Left = -20000, Top = 100, Content = _web,
             ShowInTaskbar = false, ShowActivated = false, WindowStartupLocation = WindowStartupLocation.Manual
@@ -66,6 +66,11 @@ public class CopilotRunner(Settings settings)
         await _web.EnsureCoreWebView2Async(await App.Browser());
         _web.CoreWebView2.Settings.AreDefaultScriptDialogsEnabled = false; // a pop-up would freeze the page off screen
         await _web.CoreWebView2.AddScriptToExecuteOnDocumentCreatedAsync(App.Resource("copilot.js"));
+        // Show the real site name, so people can see whose page they are signing in to.
+        _web.CoreWebView2.SourceChanged += (_, _) =>
+        {
+            if (_window is not null && Uri.TryCreate(_web?.CoreWebView2?.Source, UriKind.Absolute, out var u)) _window.Heading = u.Host;
+        };
         _web.CoreWebView2.NavigationCompleted += (_, e) => _offline = !e.IsSuccess && e.WebErrorStatus is
             CoreWebView2WebErrorStatus.CannotConnect or CoreWebView2WebErrorStatus.HostNameNotResolved
             or CoreWebView2WebErrorStatus.ServerUnreachable or CoreWebView2WebErrorStatus.Disconnected

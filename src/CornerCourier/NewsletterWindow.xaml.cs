@@ -6,7 +6,7 @@ using Microsoft.Web.WebView2.Core;
 
 namespace CornerCourier;
 
-public partial class NewsletterWindow : Window
+public partial class NewsletterWindow : ChromeWindow
 {
     public record Row(string Path, string Day, string Time);
     private readonly App _app;

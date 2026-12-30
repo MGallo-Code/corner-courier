@@ -1,0 +1,68 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:CornerCourier">
+  <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="Assets/Bird.xaml"/></ResourceDictionary.MergedDictionaries>
+
+  <!-- Airmail edge: slanted red, white and blue. -->
+  <DrawingBrush x:Key="Airmail" TileMode="Tile" Viewport="0,0,56,6" ViewportUnits="Absolute" Viewbox="0,0,56,6" ViewboxUnits="Absolute">
+    <DrawingBrush.Drawing><DrawingGroup>
+      <GeometryDrawing Brush="#FFFDF6" Geometry="M0,0 H56 V6 H0 Z"/>
+      <GeometryDrawing Brush="#C2412D" Geometry="M6,0 H20 L14,6 H0 Z"/>
+      <GeometryDrawing Brush="#2B78AC" Geometry="M34,0 H48 L42,6 H28 Z"/>
+    </DrawingGroup></DrawingBrush.Drawing>
+  </DrawingBrush>
+
+  <Style x:Key="BarButton" TargetType="Button">
+    <Setter Property="Width" Value="38"/><Setter Property="Height" Value="32"/><Setter Property="Margin" Value="6,0,0,0"/>
+    <Setter Property="FontFamily" Value="Segoe Fluent Icons, Segoe MDL2 Assets"/><Setter Property="FontSize" Value="11"/>
+    <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#1D4965"/>
+    <Setter Property="WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+      <Border x:Name="B" Background="{TemplateBinding Background}" CornerRadius="7" BorderThickness="2" BorderBrush="Transparent">
+        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#8FC3E3"/></Trigger>
+        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="B" Property="BorderBrush" Value="#F2A33A"/></Trigger>
+      </ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+  </Style>
+
+  <Style x:Key="Chrome" TargetType="{x:Type local:ChromeWindow}">
+    <Setter Property="Background" Value="White"/>
+    <Setter Property="WindowChrome.WindowChrome"><Setter.Value>
+      <WindowChrome CaptionHeight="52" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </Setter.Value></Setter>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="{x:Type local:ChromeWindow}">
+      <Border x:Name="Root" Background="{TemplateBinding Background}">
+        <DockPanel>
+          <Grid x:Name="Bar" DockPanel.Dock="Top" Height="52">
+            <Grid.Background><LinearGradientBrush EndPoint="1,0"><GradientStop Color="#0F2A3F"/><GradientStop Color="#1B4C6C" Offset="1"/></LinearGradientBrush></Grid.Background>
+            <DockPanel Margin="14,0,10,0" LastChildFill="True">
+              <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="Min" Style="{StaticResource BarButton}" Content="&#xE921;" Command="SystemCommands.MinimizeWindowCommand" AutomationProperties.Name="Minimize"/>
+                <Button x:Name="Max" Style="{StaticResource BarButton}" Content="&#xE922;" Command="SystemCommands.MaximizeWindowCommand" AutomationProperties.Name="Maximize"/>
+                <Button Style="{StaticResource BarButton}" Background="#C2412D" Content="&#xE8BB;" Command="SystemCommands.CloseWindowCommand" AutomationProperties.Name="Close"/>
+              </StackPanel>
+              <Image Source="{StaticResource Bird}" Height="38" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+              <TextBlock x:Name="Name" Text="{TemplateBinding Heading}" Margin="12,0,12,2" VerticalAlignment="Center" FontFamily="Georgia" FontSize="21"
+                         FontWeight="Bold" Foreground="White" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+          </Grid>
+          <Rectangle DockPanel.Dock="Top" Height="6" Fill="{StaticResource Airmail}"/>
+          <AdornerDecorator><ContentPresenter/></AdornerDecorator>
+        </DockPanel>
+      </Border>
+      <ControlTemplate.Triggers>
+        <Trigger Property="IsActive" Value="False"><Setter TargetName="Name" Property="Foreground" Value="#B9CEDC"/></Trigger>
+        <Trigger Property="WindowState" Value="Maximized">
+          <!-- Windows pushes a maximized window's edges past the screen. -->
+          <Setter TargetName="Root" Property="Padding" Value="8"/>
+          <Setter TargetName="Max" Property="Content" Value="&#xE923;"/>
+          <Setter TargetName="Max" Property="Command" Value="SystemCommands.RestoreWindowCommand"/>
+          <Setter TargetName="Max" Property="AutomationProperties.Name" Value="Restore"/>
+        </Trigger>
+        <Trigger Property="ResizeMode" Value="NoResize">
+          <Setter TargetName="Min" Property="Visibility" Value="Collapsed"/><Setter TargetName="Max" Property="Visibility" Value="Collapsed"/>
+        </Trigger>
+      </ControlTemplate.Triggers>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+</ResourceDictionary>

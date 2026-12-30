@@ -15,19 +15,7 @@
     <Viewbox Margin="4">
       <Canvas Width="100" Height="104">
         <Ellipse Canvas.Left="26" Canvas.Top="96" Width="48" Height="7" Fill="#33000000"/>
-        <Path Stroke="#E08A1E" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M41,88 V97 M59,88 V97"/>
-        <Path Fill="#174A6E" Data="M78,56 C94,52 98,62 96,74 C88,76 80,74 74,70 Z"/>
-        <Ellipse Canvas.Left="14" Canvas.Top="20" Width="72" Height="72" Fill="#2B78AC"/>
-        <Ellipse Canvas.Left="27" Canvas.Top="46" Width="46" Height="43" Fill="#EAF4FA"/>
-        <Ellipse Canvas.Left="28" Canvas.Top="33" Width="19" Height="19" Fill="White"/>
-        <Ellipse Canvas.Left="53" Canvas.Top="33" Width="19" Height="19" Fill="White"/>
-        <Ellipse Canvas.Left="35" Canvas.Top="38" Width="9" Height="10" Fill="#1D2733"/>
-        <Ellipse Canvas.Left="56" Canvas.Top="38" Width="9" Height="10" Fill="#1D2733"/>
-        <Path Fill="#F2A33A" Data="M43,50 L57,50 L50,60 Z"/>
-        <Path Fill="#C2412D" Data="M24,27 C26,6 74,6 76,27 C62,21 38,21 24,27 Z"/>
-        <Path Fill="#8F2C1D" Data="M22,29 C36,20 64,20 78,29 C64,25 36,25 22,29 Z"/>
-        <Rectangle Canvas.Left="31" Canvas.Top="65" Width="38" Height="24" RadiusX="3" RadiusY="3" Fill="#FFFDF6" Stroke="#B8A98A" StrokeThickness="1.5"/>
-        <Path Stroke="#B8A98A" StrokeThickness="1.5" Data="M32,67 L50,79 L68,67"/>
+        <Image Canvas.Left="14" Canvas.Top="11.25" Source="{StaticResource Bird}" Stretch="None"/>
       </Canvas>
     </Viewbox>
     <Ellipse x:Name="Badge" Width="20" Height="20" Fill="#D32F2F" Stroke="White" StrokeThickness="2.5"

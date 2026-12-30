@@ -114,7 +114,7 @@ public partial class App : Application
     {
         Store.Add(text);
         _news?.Reload();
-        _companion.Say("Your brief is ready", Brief.Summary(text), OpenNewsletter, unread: true);
+        _companion.Say("Your brief is ready", Brief.Counts(text), OpenNewsletter);
     }
 
     public void OpenNewsletter()

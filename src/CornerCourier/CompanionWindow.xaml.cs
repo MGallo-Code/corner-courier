@@ -1,5 +1,7 @@
 using System.Windows;
+using System.Windows.Documents;
 using System.Windows.Input;
+using System.Windows.Media;
 
 namespace CornerCourier;
 
@@ -43,6 +45,25 @@ public partial class CompanionWindow : Window
         Bubble.IsOpen = true;
         if (unread) Badge.Visibility = Visibility.Visible;
     }
+
+    /// The "brief is ready" bubble: each count followed by its priority dot, in color.
+    public void Say(string title, IReadOnlyList<(int Count, string Level)> counts, Action? onClick)
+    {
+        Say(title, " ", onClick, unread: true);
+        BubbleText.Inlines.Clear();
+        var first = true;
+        foreach (var (count, level) in counts)
+        {
+            if (!first) BubbleText.Inlines.Add(new Run("    "));
+            first = false;
+            BubbleText.Inlines.Add(new Run($"{count} "));
+            BubbleText.Inlines.Add(new Run("\u25CF") { Foreground = Dot(level), FontSize = 15 });
+        }
+    }
+
+    private static readonly SolidColorBrush Red = new(Color.FromRgb(0xD3, 0x2F, 0x2F)),
+        Yellow = new(Color.FromRgb(0xD9, 0x9A, 0x00)), Green = new(Color.FromRgb(0x2E, 0x9E, 0x4F));
+    private static Brush Dot(string level) => level switch { "red" => Red, "yellow" => Yellow, _ => Green };
 
     /// The newsletter is open, so nothing is waiting any more.
     public void Quiet()

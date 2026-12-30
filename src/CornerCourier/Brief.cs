@@ -12,16 +12,15 @@ public static class Brief
     public static string Title(string text) =>
         Lines(text).Where(l => l.StartsWith('#')).Select(l => Plain(l.TrimStart('#'))).FirstOrDefault() ?? "Your brief";
 
-    /// For the bubble: how many numbered items sit under each priority.
-    public static string Summary(string text)
+    /// For the bubble: how many numbered items sit under each priority (only levels with any).
+    public static IReadOnlyList<(int Count, string Level)> Counts(string text)
     {
         var (_, _, sections) = Split(text);
-        var parts = from level in new[] { "red", "yellow", "green" }
-                    let n = sections.Where(s => Level(s.Heading) == level)
-                                    .Sum(s => s.Lines.Count(l => IsItem(Plain(l.TrimStart('#')))))
-                    where n > 0
-                    select $"{n} {level}";
-        return string.Join(", ", parts);
+        return (from level in new[] { "red", "yellow", "green" }
+                let n = sections.Where(s => Level(s.Heading) == level)
+                                .Sum(s => s.Lines.Count(l => IsItem(Plain(l.TrimStart('#')))))
+                where n > 0
+                select (n, level)).ToList();
     }
 
     public static string ToHtml(string text)

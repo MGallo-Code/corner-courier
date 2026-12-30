@@ -3,9 +3,10 @@
 A small Windows 11 companion that sits in the corner of your screen and turns the news brief you
 already get from Microsoft 365 Copilot into a readable morning newsletter.
 
-**Status:** early development. There is no download yet.
+**Status:** early test version, on the [Releases page](https://github.com/MGallo-Code/corner-courier/releases).
+It has not been tried on the real Copilot website yet.
 
-## What it will do
+## What it does
 
 - **Companion:** a small character that stays on top of other windows. Drag it anywhere; right-click
   for settings.

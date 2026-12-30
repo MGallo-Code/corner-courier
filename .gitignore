@@ -1,0 +1,13 @@
+bin/
+obj/
+artifacts/
+.vs/
+*.user
+
+# Never commit real mail or local settings
+*.pst
+*.ost
+*.msg
+*.eml
+.env
+.claude/settings.local.json

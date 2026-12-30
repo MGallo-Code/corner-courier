@@ -2,52 +2,58 @@
 
 ## Goal
 
-Someone who isn't technical downloads Corner Courier from the Releases page, runs it, and gets a
-useful newsletter from their Outlook inbox. No developer tools, API keys or paid AI plan.
+Someone who already asks Microsoft 365 Copilot for a regular brief gets it as a morning newsletter,
+opened from a companion in the corner of the screen. They download it from the Releases page and run
+it. No developer tools, API keys or extra AI plan.
+
+## How a brief gets in
+
+Both ways feed the same newsletter window.
+
+1. **Copy (works with no setup at work).** "Get my brief" copies the saved prompt and opens Copilot in
+   the default browser. The user pastes, sends, and presses Copilot's own Copy button. "Open copied
+   brief" then shows it.
+2. **Folder (hands-free).** The app watches a folder the user picks, such as one synced by OneDrive,
+   and announces each new brief saved there. Something on the Microsoft side has to save the file, for
+   example a Copilot Studio or Power Automate flow, if the user's workplace allows it.
 
 ## Acceptance criteria
 
 1. The companion stays above other windows, can be dragged, remembers its position, and opens
    Settings and Quit on right-click.
-2. New mail raises a chat bubble with a count. Clicking it opens the newsletter.
-3. The newsletter opens in its own window, never in the bubble. It shows what needs a reply, what's
-   worth knowing, and the rest in brief. Every item names the sender and subject it came from.
-4. The first run shows the model download's size and progress. A failed download can be retried.
-5. If the model can't run, the newsletter still opens as a plain grouped list and says why.
-6. A sample inbox runs the whole app without Outlook.
+2. A chat bubble appears at the reminder time the user sets, and when a new brief lands in the folder.
+3. The newsletter opens in its own window, never in the bubble. It groups items under the brief's red,
+   yellow and green headings and keeps its summary table, source names and links.
+4. Notes and caveats in the brief, such as a mailbox Copilot couldn't read, show at the top.
+5. Text that doesn't match the expected layout still opens, shown in full. Nothing is dropped.
+6. Past briefs can be reopened by date.
+7. A sample brief, with made-up companies, runs the whole app without Copilot.
 
 ## Design
 
-- **App:** C# and WPF, published as a self-contained Windows build so users don't install .NET.
-- **Mail:** one `IMailSource` interface, so the rest of the app doesn't know where mail comes from.
-  - `SampleMailSource`: fake mail for development and demos.
-  - `OutlookDesktopSource`: reads the classic Outlook app on the same PC through its COM interface.
-  - Later, `GraphMailSource`: Microsoft sign-in. The new Outlook app has no COM interface, so its
-    users need this one.
-- **AI:** Foundry Local, behind an `ISummarizer` interface.
+- C# and WPF on .NET 10, published as a self-contained Windows build so users don't install .NET.
+- `IBriefSource` with clipboard, folder and sample versions; one parser; one newsletter window.
 
 ## Rules
 
-- Read-only: the app never sends, moves, deletes or marks mail.
-- Email is untrusted input. Its text can't trigger actions, and the newsletter shows it as plain
-  text with no remote images.
-- Email text is not written to logs.
+- No sign-in, no mailbox access, no scripting of the Copilot page, and no network requests.
+- The clipboard is read only when the user presses "Open copied brief", never watched.
+- A brief is untrusted text. It is shown as text, and links open only when clicked.
+- Briefs stay on the user's PC and are not written to logs.
 
 ## Not in the first version
 
-Talking back to the companion, calendar, other mail providers, macOS.
+Talking back to the companion, its own AI, reading Outlook, macOS.
 
 ## Alternatives rejected
 
 | Option | Why not |
 | --- | --- |
-| Microsoft 365 Copilot Chat API | Every user needs a paid Copilot add-on license; still in preview |
-| GitHub Copilot Free | Each user needs a GitHub account, usage is capped, and mail text leaves the PC |
-| Phi Silica (built into Windows) | Needs a Copilot+ PC or a recent GPU; Microsoft lists its removal for January 2027 |
+| Microsoft 365 Copilot Chat API | In preview, and likely needs the workplace's IT admin to approve the app |
+| Copilot page embedded in the app | Puts a work sign-in inside an unknown app; page changes would break it |
+| Own AI on the PC (Foundry Local) | Repeats work Copilot already does, without its access to work data |
 
 ## To verify
 
-- Memory needed and newsletter quality on an ordinary office PC with no GPU. Microsoft's docs give
-  no minimum.
-- What usage data Foundry Local sends to Microsoft, and how to turn it off.
-- Whether Windows warns people about an unsigned download, and whether to buy a signing certificate.
+- What Copilot's Copy button puts on the clipboard: headings, table and source links.
+- Whether the workplace allows an unsigned app, and a flow that saves briefs to OneDrive.
